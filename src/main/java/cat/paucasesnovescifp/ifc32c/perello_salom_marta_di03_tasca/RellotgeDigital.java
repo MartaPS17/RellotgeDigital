@@ -24,7 +24,7 @@ public class RellotgeDigital extends JLabel implements Serializable  {
     
     public RellotgeDigital(){
         //config timer
-        Timer timer = new Timer(1000, new ActionListener()){
+        Timer timer = new Timer(1000, new ActionListener(){
             @Override
             public void actionPerformed(ActionEvent e){
                 actualitzarHora();
@@ -58,7 +58,7 @@ public class RellotgeDigital extends JLabel implements Serializable  {
     }
 }
     public synchronized void addAlarmaListener(AlarmaListener l){
-        listeners.add(1);
+        listeners.add(l);
     }
     private void llancarEsdevenimentAlarma(){
         AlarmaEvent ev = new AlarmaEvent(this, missatgeAlarma);
