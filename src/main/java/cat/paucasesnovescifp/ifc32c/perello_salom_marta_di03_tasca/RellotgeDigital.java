@@ -45,6 +45,26 @@ public class RellotgeDigital {
             formatter = DateTimeFormatter.ofPattern("hh:mm:ss a"); 
         } 
         setText(ara.format(formatter));
+    if (alarmaActivada){
+        if (ara.getHour == horaAlarma && ara.getMinute() == minutAlarma){
+            if(!alarmaJaDisparada){
+                alarmaJaDisparada = true;
+                llancarEsdevenimentAlarma();
+            }
+        } else {
+            alarmaJaDisparada = false;
+            
+        }
+    }
+}
+    public synchronized void addAlarmaListener(AlarmaListener l){
+        listeners.add(1);
+    }
+    private void llancarEsdevenimentAlarma(){
+        AlarmaEvent ev = new AlarmaEvent(this, missatgeAlarma);
+        for (AlarmaListener l : listeners){
+            l.soaAlarma(ev);
+        }
     }
     
     
