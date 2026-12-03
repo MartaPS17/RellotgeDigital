@@ -11,7 +11,9 @@ Es projecte conté un componenet reutilitzable.
 *COM EXECUTAR ES CODI
 Clonar el repositori:
 bash git clone [link http]
+LINK HTTP --> https://github.com/MartaPS17/RellotgeDigital.git
 
 * **Executar la prova del component:**
 * Dins de la jerarquia de fitxers, cerca `FormulariProva.java`.
 * Fes clic dret sobre la classe i tria **Run File**
+
