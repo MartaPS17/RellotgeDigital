@@ -1,7 +1,7 @@
 # RellotgeDigital
 
 Es projecte conté un componenet reutilitzable. 
-*CARACT. PRINCIPALS*
+*CARACT. PRINCIPALS: *
 - Visualització d'hora en temps real
 -  Actualització cada segon mitjançant un temporitzador intern (\`javax.swing.Timer\`).
 -  Format configurable: Permet alternar entre format de 12 hores (AM/PM) i 24 hores (\`format24\`).
@@ -11,3 +11,7 @@ Es projecte conté un componenet reutilitzable.
 *COM EXECUTAR ES CODI
 Clonar el repositori:
 bash git clone [link http]
+
+* **Executar la prova del component:**
+* Dins de la jerarquia de fitxers, cerca `FormulariProva.java`.
+* Fes clic dret sobre la classe i tria **Run File**
