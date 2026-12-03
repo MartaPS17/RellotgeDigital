@@ -28,16 +28,16 @@ public class FormulariProva extends javax.swing.JFrame {
     private void configurarInterficie(){
         setTitle("Prova Componenet - Rellotge Digital");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(450,3020);
+        setSize(450,220);
         setLocationRelativeTo(null);
-        setLayout(new BorderLayout(10,10));
+        setLayout(new BorderLayout(10,5));
         
-        JPanel panellRellotge = new JPanel();
+        JPanel pantallaRellotge = new JPanel();
         pantallaRellotge.setBackground(new Color(20,30,20));
         rellotgeDigital = new RellotgeDigital();
         rellotgeDigital.setFont(new Font("Monospaced", Font.BOLD, 32));
         rellotgeDigital.setForeground(Color.orange);
-        rellotgeDigital.add(rellotgeDigital);
+        pantallaRellotge.add(rellotgeDigital);
         
         add(pantallaRellotge, BorderLayout.NORTH);
     }
@@ -56,14 +56,7 @@ public class FormulariProva extends javax.swing.JFrame {
         });
     }
     
-    
-    
-    
-    
-    
-    
-    
-    
+  
 
     /**
      * This method is called from within the constructor to initialize the form.
