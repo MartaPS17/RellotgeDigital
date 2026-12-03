@@ -11,6 +11,7 @@ public class FormulariProva extends javax.swing.JFrame {
     private JCheckBox chkFormat24;
     private JCheckBox chkActivarAlarma;
     private JSpinner spnHora;
+    private JSpinner spnMinut;
     private JTextField txtMissatge;
     private JButton btnAplicarAlarma;
     
@@ -28,7 +29,7 @@ public class FormulariProva extends javax.swing.JFrame {
     private void configurarInterficie(){
         setTitle("Prova Componenet - Rellotge Digital");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(450,220);
+        setSize(450,320);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10,5));
         
@@ -40,8 +41,67 @@ public class FormulariProva extends javax.swing.JFrame {
         pantallaRellotge.add(rellotgeDigital);
         
         add(pantallaRellotge, BorderLayout.NORTH);
-    }
     
+    
+    //zona per configurar sa alarma
+    JPanel panelControls = new JPanel(new GridLayout(6,2,5,5));
+    panelControls.setBorder(BorderFactory.createEmptyBorder(10,20,10,20));
+    
+    chkFormat24 = new JCheckBox("Format 24 hores", true);
+    chkFormat24.addActionListener(new ActionListener() { 
+        
+        @Override 
+        public void actionPerformed(ActionEvent e) { 
+        rellotgeDigital.setFormat24(chkFormat24.isSelected()); 
+    } 
+    });
+    
+        LocalTime ara = LocalTime.now();
+        spnHora = new JSpinner(new SpinnerNumberModel(ara.getHour(), 0,23,1));
+        spnMinut = new JSpinner(new SpinnerNumberModel(ara.getMinute(), 0,59,1));
+        
+        //enviar alerta
+        txtMissatge = new JTextField("ALARMA ACTIVADA!");
+        chkActivarAlarma = new JCheckBox("Activar Alarma", false);
+        
+        //boto
+        btnAplicarAlarma = new JButton("Programar Alarma");
+        btnAplicarAlarma.addActionListener(new ActionListener(){
+            @Override
+            public void actionPerformed(ActionEvent e){
+                rellotgeDigital.setHoraAlarma((int) spnHora.getValue());
+                rellotgeDigital.setMinutAlarma((int) spnMinut.getValue());
+                rellotgeDigital.setMissatgeAlarma(txtMissatge.getText());
+                rellotgeDigital.setAlarmaActivada(chkActivarAlarma.isSelected());
+                
+                String estat = chkActivarAlarma.isSelected() ? "ACTIVADA" : "DESACTIVADA";
+                JOptionPane.showMessageDialog(FormulariProva.this,
+                        "Alarma " + estat + " per a les " + spnHora.getValue() + ":" + spnMinut.getValue(), 
+                        "Configuració d'Alarma", 
+                        JOptionPane.INFORMATION_MESSAGE);
+               
+            }
+         });
+        
+         panelControls.add(new JLabel("Format visualització: "));
+         panelControls.add(chkFormat24);
+         
+         panelControls.add(new JLabel("Hora Alarma (0-23): "));
+         panelControls.add(spnHora);
+         
+         panelControls.add(new JLabel("Minut Alarma (0-59): "));
+         panelControls.add(spnMinut);
+         
+         panelControls.add(new JLabel("Missatge Alarma:")); 
+         panelControls.add(txtMissatge); panelControls.add(new JLabel("Estat Alarma:")); 
+         
+         panelControls.add(chkActivarAlarma); 
+         panelControls.add(new JLabel("")); 
+         panelControls.add(btnAplicarAlarma); 
+         
+         add(panelControls, BorderLayout.CENTER);
+       
+    }
     private void configurarEsdevenimentAlarma(){
         rellotgeDigital.addAlarmaListener(new AlarmaListener(){
             @Override
