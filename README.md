@@ -17,3 +17,6 @@ LINK HTTP --> https://github.com/MartaPS17/RellotgeDigital.git
 * Dins de la jerarquia de fitxers, cerca `FormulariProva.java`.
 * Fes clic dret sobre la classe i tria **Run File**
 
+! EN CAS DE QUE NO FUNCIONI !
+
+Dins la tasca del moodle, he afegit un zip de la carpeta del projecte perque pugui ser descomprimit directament i iniciat en es NetBeans.
