@@ -9,4 +9,5 @@ public interface AlarmaListener extends EventListener {
     
     void soaAlarma(AlarmaEvent ev);
     
+    
 }
